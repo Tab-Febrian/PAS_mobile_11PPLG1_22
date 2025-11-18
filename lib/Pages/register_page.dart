@@ -43,7 +43,7 @@ class RegisterPage extends StatelessWidget {
                 const SizedBox(height: 16),
                 ReusableTextField(
                   label: "Username",
-                  controller: registerController.usernameController,
+                  controller: registerController.usernameControllerRegister,
                 ),
                 const SizedBox(height: 16),
                 ReusableTextField(
@@ -53,7 +53,7 @@ class RegisterPage extends StatelessWidget {
                 const SizedBox(height: 16),
                 ReusableTextField(
                   label: "Password",
-                  controller: registerController.passwordController,
+                  controller: registerController.passwordControllerRegister  ,
                   isPassword: true,
                 ),
                 const SizedBox(height: 30),
@@ -61,7 +61,7 @@ class RegisterPage extends StatelessWidget {
                   text: 'Login',
                   color: Colors.teal,
                   onPressed: () {
-                    Get.back();
+                    registerController.register();
                   },
                 ),
               ],

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:pas_mobile_11pplg1_22/Models/login_model.dart';
+import 'package:pas_mobile_11pplg1_22/Models/register_model.dart';
 import 'package:pas_mobile_11pplg1_22/Network/client_network.dart';
 import 'package:pas_mobile_11pplg1_22/Routes/routes.dart';
 import 'package:get/get.dart';
@@ -11,22 +12,66 @@ class LoginApiController extends GetxController {
   final usernameController = TextEditingController();
   final nameController = TextEditingController();
   final passwordController = TextEditingController();
-  var nama = "".obs;
-  var kelas = "".obs;
-  var absen = "".obs;
+  final usernameControllerRegister = TextEditingController();
+  final passwordControllerRegister = TextEditingController();
+  var name = "User Default".obs;
+  var email = "user@example.com".obs;
   var isLoading = false.obs;
 
   @override
   void onInit() {
     super.onInit();
-    loadProfile();
   }
 
-  Future<void> loadProfile() async {
-    final prefs = await SharedPreferences.getInstance();
-    nama.value = prefs.getString("nama") ?? "Muhammad Febrian";
-    kelas.value = prefs.getString("kelas") ?? "XI RPL 2";
-    absen.value = prefs.getString("absen") ?? "22";
+  void register() async {
+    isLoading.value = true;
+
+    try {
+      final response = await ClientNetwork.postRequest('latihan/register-user', {
+            "username": usernameControllerRegister.text.trim(),
+            "password": passwordControllerRegister.text.trim(),
+            "full_name": nameController.text.trim(),
+            "email": emailController.text.trim(),
+          });
+
+      final data = jsonDecode(response.body);
+
+      if (response.statusCode == 200) {
+        if (data["status"] == true) {
+          final registerData = RegisterModel.fromJson(data);
+
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setString("username", usernameControllerRegister.text.trim());
+          await prefs.setString("full_name", nameController.text.trim());
+          await prefs.setString("email", emailController.text.trim());
+
+          Get.offAllNamed(AppRoutes.loginApi);
+
+          Get.snackbar(
+            "Register Berhasil!",
+            registerData.message,
+            backgroundColor: Colors.green,
+            colorText: Colors.white,
+          );
+        } else {
+          Get.snackbar(
+            "Register Gagal",
+            data["message"],
+            backgroundColor: Colors.red,
+            colorText: Colors.white,
+          );
+        }
+      }
+    } catch (e) {
+      Get.snackbar(
+        "Error",
+        e.toString(),
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+    }
+
+    isLoading.value = false;
   }
 
   login() async {
@@ -57,6 +102,9 @@ class LoginApiController extends GetxController {
 
           print('[DEBUG] Token disimpan: ${loginData.token}');
           print('[DEBUG] Username disimpan: ${usernameController.text.trim()}');
+
+          name.value = usernameController.text.trim();
+          email.value = "${usernameController.text.trim()}@gmail.com";
 
           Get.snackbar(
             'Login Berhasil!',

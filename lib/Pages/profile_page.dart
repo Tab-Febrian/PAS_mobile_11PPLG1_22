@@ -3,12 +3,12 @@ import 'package:get/get.dart';
 import 'package:pas_mobile_11pplg1_22/Widgets/reusable_button.dart';
 import 'package:pas_mobile_11pplg1_22/Widgets/reusable_dialog.dart';
 import 'package:pas_mobile_11pplg1_22/Controllers/login_api_controller.dart';
+import 'package:pas_mobile_11pplg1_22/Widgets/reusable_text.dart';
 
 class ProfilePage extends StatelessWidget {
   ProfilePage({super.key});
 
-  // final controller = Get.find<LoginController>();
-  final controller = Get.put(LoginApiController());
+  final controller = Get.find<LoginApiController>();
 
   @override
   Widget build(BuildContext context) {
@@ -25,14 +25,15 @@ class ProfilePage extends StatelessWidget {
         child: Obx(() => Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text('Nama: ${controller.nama.value}',
-                    style: const TextStyle(fontSize: 20)),
+                Image.asset(  
+                  'assets/profile_icon.png',
+                  width: 120,
+                  height: 120,
+                ),
+                ReusableText(text: "Username: ${controller.name.value}", style: const TextStyle(fontSize: 18)),
                 const SizedBox(height: 10),
-                Text('Kelas: ${controller.kelas.value}',
-                    style: const TextStyle(fontSize: 20)),
+                ReusableText(text: "Email: ${controller.email.value}", style: const TextStyle(fontSize: 18)),
                 const SizedBox(height: 10),
-                Text('Absen: ${controller.absen.value}',
-                    style: const TextStyle(fontSize: 20)),
                 Container(
                   margin: const EdgeInsets.all(16),
                   child: ReusableButton(
